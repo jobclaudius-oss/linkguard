@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1424">
+<title>LinkGuard - Link Safety Checker</title>
+<style>
+:root {
+    --bg: #091321;
+    --panel: #111f32;
+    --panel2: #17283e;
+    --green: #16b98a;
+    --text: #f4f7fb;
+    --muted: #9aabc0;
+    --border: #263a52;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    border-bottom: 1px solid var(--border);
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 800;
+}
+.logo {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #123c35;
+    color: #43ddb0;
+    border-radius: 12px;
+    font-size: 23px;
+}
+nav span {
+    color: var(--muted);
+    font-size: 13px;
+}
+main {
+    max-width: 950px;
+    margin: auto;
+    padding: 85px 20px 60px;
+}
+.hero { text-align: center; }
+.tag {
+    display: inline-block;
+    background: #12352f;
+    color: #49d9ae;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    margin: 25px 0 17px;
+    letter-spacing: -2px;
+}
+h1 span { color: var(--green); }
+.hero p {
+    color: var(--muted);
+    max-width: 590px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+.scanner {
+    margin: 45px auto 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 16px;
+    display: flex;
+    gap: 10px;
+    max-width: 750px;
+}
+.scanner input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 15px;
+    color: white;
+    font-size: 15px;
+}
+.scanner input::placeholder { color: #74869d; }
+button {
+    background: var(--green);
+    color: #06251d;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 24px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 14px;
+}
+button:hover { background: #35d6a7; }
+button:disabled { opacity: .6; cursor: wait; }
+.privacy {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+#result {
+    display: none;
+    max-width: 750px;
+    margin: 30px auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: left;
+}
+.result-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.result-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    background: var(--panel2);
+}
+#result h2 { font-size: 20px; }
+#result p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+.status {
+    margin: 15px 0;
+    padding: 13px;
+    border-radius: 9px;
+    background: var(--panel2);
+    color: var(--muted);
+    font-size: 13px;
+}
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 85px;
+}
+.feature {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px 20px;
+    border-radius: 14px;
+}
+.feature-icon {
+    font-size: 25px;
+    margin-bottom: 16px;
+}
+.feature h3 { font-size: 15px; margin-bottom: 10px; }
+.feature p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 28px 15px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+@media(max-width:650px) {
+    nav { padding: 0 5%; }
+    nav span { display: none; }
+    main { padding-top: 60px; }
+    .scanner { flex-direction: column; }
+    .scanner button { width: 100%; }
+    .features { grid-template-columns: 1fr; margin-top: 55px; }
+    h1 { letter-spacing: -1px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="brand">
+        <div class="logo">🛡</div>
+        LinkGuard
+    </div>
+    <span>SMART LINK SECURITY</span>
+</nav>
+
+<main>
+    <section class="hero">
+        <div class="tag">🛡 ADVANCED LINK PROTECTION</div>
+
+        <h1>Is this link <span>safe?</span></h1>
+
+        <p>
+            Don't fall victim to online scams.
+            Check suspicious links before clicking and
+            discover potential phishing and malicious websites.
+        </p>
+
+        <div class="scanner">
+            <input
+                type="url"
+                id="urlInput"
+                placeholder="Paste a website link here..."
+                autocomplete="url"
+            >
+            <button id="scanButton" onclick="scanLink()">
+                CHECK LINK →
+            </button>
+        </div>
+
+        <div class="privacy">
+            🔒 Never enter passwords or personal information on suspicious websites.
+        </div>
+    </section>
+
+    <section id="result" aria-live="polite">
+        <div class="result-heading">
+            <div class="result-icon">🔍</div>
+            <div>
+                <h2 id="resultTitle">Scan Results</h2>
+                <p id="resultUrl"></p>
+            </div>
+        </div>
+        <div class="status" id="resultStatus"></div>
+        <p id="resultDescription"></p>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <div class="feature-icon">🛡️</div>
+            <h3>Threat Detection</h3>
+            <p>
+                Check links against external threat
+                intelligence databases.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔎</div>
+            <h3>Scam Analysis</h3>
+            <p>
+                Identify suspicious domains, misleading
+                addresses and phishing indicators.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast Results</h3>
+            <p>
+                Get understandable security reports
+                before visiting unfamiliar websites.
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <strong>LinkGuard</strong> — Browse smarter. Stay safer.<br>
+    No security scanner can guarantee that a website is safe.
+    Always exercise caution online.<br><br>
+    © 2026 LinkGuard. All rights reserved.
+    Mr Covenant.
+</footer>
+
+<script>
+const API_ENDPOINT = "https://linkguard-api.maisiewilliams1000.workers.dev";
+
+async function scanLink() {
+    const input = document.getElementById("urlInput");
+    const button = document.getElementById("scanButton");
+    const result = document.getElementById("result");
+    const rawUrl = input.value.trim();
+
+    if (!rawUrl) {
+        alert("Please enter a website link.");
+        return;
+    }
+
+    let url;
+
+    try {
+        url = new URL(
+            /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(rawUrl)
+                ? rawUrl
+                : "https://" + rawUrl
+        );
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+            throw new Error("Invalid protocol");
+        }
+
+        if (!url.hostname.includes(".")) {
+            throw new Error("Invalid domain");
+        }
+    } catch {
+        alert("Please enter a valid website URL.");
+        return;
+    }
+
+    result.style.display = "block";
+    document.getElementById("resultTitle").textContent =
+        "Checking link...";
+    document.getElementById("resultUrl").textContent = url.href;
+    document.getElementById("resultStatus").textContent =
+        "Preparing security checks...";
+    document.getElementById("resultDescription").textContent =
+        "Please wait while the link is checked.";
+
+    button.disabled = true;
+    button.textContent = "SCANNING...";
+
+    try {
+        if (!API_ENDPOINT) {
+            document.getElementById("resultTitle").textContent =
+                "Scanner setup pending";
+
+            document.getElementById("resultStatus").textContent =
+                "External threat intelligence is not connected yet.";
+
+            document.getElementById("resultDescription").textContent =
+                "The website interface is ready. We will connect the secure scanning service in the next development step. No safety verdict has been issued.";
+
+            return;
+        }
+
+        const response = await fetch(API_ENDPOINT, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ url: url.href })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Scanning failed.");
+        }
+
+        document.getElementById("resultTitle").textContent =
+            data.title || "Scan completed";
+
+        document.getElementById("resultStatus").textContent =
+            data.status || "Result unavailable";
+
+        document.getElementById("resultDescription").textContent =
+            data.description || "No additional information.";
+
+    } catch (error) {
+        document.getElementById("resultTitle").textContent =
+            "Unable to complete scan";
+
+        document.getElementById("resultStatus").textContent =
+            "Security service unavailable.";
+
+        document.getElementById("resultDescription").textContent =
+            error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "CHECK LINK →";
+    }
+}
+
+document.getElementById("urlInput").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") scanLink();
+    }
+);
+</script>
+
+</body>
+</html>
