@@ -3,371 +3,976 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1424">
-<meta name="description" content="LinkGuard helps identify known malware links and suspicious website addresses before you visit them.">
-<title>LinkGuard - Advanced Link Security</title>
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="LinkGuard - Advanced digital security, malware link detection and online protection.">
+<title>LinkGuard | Advanced Security Intelligence</title>
 
 <style>
 :root {
-    --bg: #091321;
-    --panel: #111f32;
-    --panel2: #17283e;
-    --green: #16b98a;
-    --text: #f4f7fb;
-    --muted: #9aabc0;
-    --border: #263a52;
-    --red: #ff5c70;
-    --yellow: #f5bd4f;
-    --blue: #55aaff;
+    --bg:#080e19;
+    --surface:#0e1929;
+    --panel:#111f32;
+    --panel2:#15263c;
+    --green:#21d6a1;
+    --green2:#69f0c5;
+    --text:#f3f7fc;
+    --muted:#91a2b8;
+    --border:rgba(160,180,210,.13);
+    --red:#ff6377;
+    --yellow:#f4c15d;
+    --blue:#69baff;
+    --radius:18px;
+    --shadow:0 24px 70px rgba(0,0,0,.25);
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+
+body{
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:
+        radial-gradient(ellipse at 50% -20%,rgba(33,214,161,.12),transparent 42%),
+        var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    line-height:1.6;
 }
 
-body {
-    font-family: Inter, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+
+/* NAVIGATION */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(8,14,25,.91);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
 }
 
-nav {
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 8%;
-    border-bottom: 1px solid var(--border);
+.nav-inner{
+    min-height:76px;
+    width:min(1220px,calc(100% - 40px));
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 23px;
-    font-weight: 800;
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:850;
+    letter-spacing:-.8px;
 }
 
-.logo {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    background: #123c35;
-    color: #43ddb0;
-    border-radius: 12px;
-    font-size: 23px;
+.logo{
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    background:linear-gradient(145deg,#17614e,#10372f);
+    border:1px solid rgba(105,240,197,.28);
+    color:var(--green2);
+    font-size:23px;
+    box-shadow:0 0 25px rgba(33,214,161,.12);
 }
 
-nav span {
-    color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 1px;
+.brand span,.footer-brand span{color:var(--green2)}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
 }
 
-main {
-    max-width: 1050px;
-    margin: auto;
-    padding: 80px 20px 65px;
+.nav-links a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:650;
+    transition:.2s;
 }
 
-.hero {
-    text-align: center;
+.nav-links a:hover{color:var(--green2)}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:9px 13px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    background:rgba(255,255,255,.025);
+    color:#b9c8d9;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.7px;
 }
 
-.tag {
-    display: inline-block;
-    background: #12352f;
-    color: #49d9ae;
-    padding: 9px 16px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
+.status-dot{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 12px var(--green);
+    animation:pulse 2s infinite;
 }
 
-h1 {
-    font-size: clamp(36px, 6vw, 58px);
-    margin: 25px 0 17px;
-    letter-spacing: -2px;
+@keyframes pulse{
+    50%{opacity:.4;box-shadow:0 0 3px var(--green)}
 }
 
-h1 span {
-    color: var(--green);
+/* HERO */
+
+.hero{
+    padding:95px 0 48px;
+    text-align:center;
+    position:relative;
 }
 
-.hero > p {
-    color: var(--muted);
-    max-width: 620px;
-    margin: auto;
-    line-height: 1.8;
-    font-size: 16px;
+.hero-tag,.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--green2);
+    font-size:10px;
+    font-weight:850;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
 }
 
-.scanner {
-    margin: 45px auto 20px;
-    background: var(--panel);
+.hero-tag{
+    padding:10px 16px;
+    border:1px solid rgba(33,214,161,.2);
+    background:rgba(33,214,161,.07);
+    border-radius:30px;
+}
+
+.hero h1{
+    max-width:900px;
+    margin:26px auto 19px;
+    font-size:clamp(40px,6.7vw,76px);
+    line-height:1.08;
+    letter-spacing:-3.5px;
+    font-weight:850;
+}
+
+.gradient-text{
+    background:linear-gradient(90deg,#21d6a1,#9af5d6);
+    color:transparent;
+    background-clip:text;
+    -webkit-background-clip:text;
+}
+
+.hero-description{
+    max-width:660px;
+    margin:auto;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.9;
+}
+
+.hero-actions{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:30px;
+}
+
+.action-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:13px 21px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:850;
+    transition:.2s;
+}
+
+.action-primary{
+    background:var(--green);
+    color:#05251c;
+}
+
+.action-primary:hover{background:var(--green2);transform:translateY(-2px)}
+
+.action-secondary{
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.025);
+    color:var(--text);
+}
+
+.action-secondary:hover{border-color:var(--green)}
+
+/* DASHBOARD STATS */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:38px 0 65px;
+}
+
+.stat-card{
+    position:relative;
+    overflow:hidden;
+    padding:21px;
+    background:linear-gradient(145deg,#122137,#0d1929);
+    border:1px solid var(--border);
+    border-radius:15px;
+}
+
+.stat-card:after{
+    content:"";
+    position:absolute;
+    width:110px;height:110px;
+    right:-45px;top:-50px;
+    border-radius:50%;
+    background:rgba(33,214,161,.07);
+}
+
+.stat-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:700;
+}
+
+.stat-icon{
+    width:34px;height:34px;
+    display:grid;place-items:center;
+    border-radius:10px;
+    background:rgba(33,214,161,.1);
+    font-size:17px;
+}
+
+.stat-number{
+    margin-top:13px;
+    font-size:29px;
+    font-weight:850;
+    letter-spacing:-1px;
+}
+
+.stat-foot{
+    margin-top:3px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* SECTION HEADINGS */
+
+.section{padding:35px 0}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.section-heading h2{
+    margin:10px 0 9px;
+    font-size:clamp(26px,4vw,37px);
+    letter-spacing:-1.2px;
+}
+
+.section-heading p{
+    max-width:620px;
+    margin:auto;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+
+/* SCANNER */
+
+.scanner-card{
+    max-width:900px;
+    margin:auto;
+    padding:27px;
+    border:1px solid rgba(33,214,161,.19);
+    border-radius:var(--radius);
+    background:
+        radial-gradient(ellipse at 100% 0%,rgba(33,214,161,.08),transparent 40%),
+        linear-gradient(145deg,#122239,#0d1929);
+    box-shadow:var(--shadow);
+}
+
+.scanner-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:17px;
+}
+
+.scanner-label{
+    display:block;
+    color:#d5dfeb;
+    font-size:12px;
+    font-weight:800;
+}
+
+.scanner-engine{
+    color:var(--green2);
+    font-size:10px;
+    font-weight:750;
+}
+
+.scanner-input{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#080f1b;
+}
+
+.scanner-input input,.media-input input{
+    flex:1;
+    min-width:0;
+    padding:14px;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:white;
+    font-size:14px;
+}
+
+input::placeholder{color:#72849b}
+
+.primary-button{
+    border:0;
+    border-radius:9px;
+    padding:14px 21px;
+    background:var(--green);
+    color:#05251c;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:.4px;
+    transition:.2s;
+    white-space:nowrap;
+}
+
+.primary-button:hover{background:var(--green2);transform:translateY(-1px)}
+.primary-button:disabled{opacity:.55;cursor:wait;transform:none}
+
+.scanner-bottom{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:13px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* SCAN PROGRESS */
+
+.scan-progress{
+    display:none;
+    margin-top:20px;
+    padding:16px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#0a1524;
+}
+
+.scan-progress.active{display:block}
+
+.progress-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    color:#c7d5e4;
+    font-size:11px;
+    font-weight:700;
+}
+
+.progress-track{
+    height:6px;
+    overflow:hidden;
+    margin-top:12px;
+    border-radius:20px;
+    background:#25364b;
+}
+
+.progress-fill{
+    height:100%;
+    width:0;
+    border-radius:20px;
+    background:linear-gradient(90deg,#18a77e,#72f1c7);
+    transition:width .35s ease;
+}
+
+/* RESULTS */
+
+#result{
+    display:none;
+    max-width:900px;
+    margin:24px auto 0;
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    background:linear-gradient(145deg,#111f32,#0d1929);
+    box-shadow:var(--shadow);
+    scroll-margin-top:100px;
+    animation:appear .35s ease;
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.result-header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.result-icon{
+    width:52px;height:52px;
+    display:grid;place-items:center;
+    flex-shrink:0;
+    border-radius:15px;
+    background:var(--panel2);
+    font-size:24px;
+}
+
+.result-heading-text{min-width:0;flex:1}
+
+.result-heading-text h2{font-size:19px;line-height:1.4}
+.result-url{
+    color:var(--muted);
+    font-size:11px;
+    overflow-wrap:anywhere;
+}
+
+.copy-button{
+    padding:9px 12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:rgba(255,255,255,.035);
+    color:#d8e4f1;
+    font-size:10px;
+    font-weight:800;
+}
+
+.copy-button:hover{border-color:var(--green);background:rgba(33,214,161,.08)}
+
+.result-status{
+    padding:15px;
+    border-radius:11px;
+    background:#17283d;
+    color:#d1deeb;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.result-description{
+    margin-top:13px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+    overflow-wrap:anywhere;
+}
+
+.analysis-box{
+    margin-top:21px;
+    padding:21px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:#0a1524;
+}
+
+.analysis-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.analysis-header h3{font-size:14px}
+.risk-label{margin-top:4px;color:var(--muted);font-size:10px}
+.risk-score{font-size:26px;font-weight:850}
+
+.risk-track{
+    height:8px;
+    margin:17px 0;
+    border-radius:20px;
+    overflow:hidden;
+    background:#26384e;
+}
+
+.risk-fill{
+    height:100%;
+    width:0;
+    border-radius:20px;
+    transition:width .5s ease;
+}
+
+.check-list{list-style:none}
+
+.check-list li{
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
+}
+
+.check-list li:last-child{border-bottom:0}
+.check-list strong{display:block;color:var(--text);font-size:12px}
+
+.database-note{
+    margin-top:17px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.8;
+}
+
+/* HISTORY */
+
+.history-section{
+    margin-top:60px;
+    padding:26px;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    background:linear-gradient(145deg,#101e31,#0c1726);
+}
+
+.history-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.history-heading h3{font-size:17px}
+
+.clear-button{
+    border:1px solid rgba(255,99,119,.25);
+    background:rgba(255,99,119,.07);
+    color:#ff8998;
+    padding:8px 12px;
+    border-radius:8px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.clear-button:hover{background:rgba(255,99,119,.14)}
+
+.history-empty{
+    padding:24px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    border:1px dashed var(--border);
+    border-radius:10px;
+}
+
+.history-list{
+    display:grid;
+    gap:10px;
+}
+
+.history-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px;
+    background:rgba(255,255,255,.025);
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+.history-indicator{
+    width:9px;height:9px;
+    flex-shrink:0;
+    border-radius:50%;
+}
+
+.history-details{flex:1;min-width:0}
+.history-url{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:11px;
+    font-weight:750;
+}
+
+.history-meta{color:var(--muted);font-size:10px;margin-top:3px}
+.history-score{font-size:11px;font-weight:850;white-space:nowrap}
+
+
+
+/* THREAT INTELLIGENCE CENTER */
+
+.intel-section {
+    margin-top: 65px;
+    padding: 30px;
     border: 1px solid var(--border);
-    padding: 12px;
-    border-radius: 16px;
+    border-radius: 20px;
+    background: linear-gradient(145deg,#111f32,#0b1726);
+    scroll-margin-top: 100px;
+}
+
+.intel-status {
     display: flex;
+    align-items: center;
     gap: 10px;
-    max-width: 780px;
-}
-
-.scanner input {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    border: none;
-    outline: none;
-    padding: 15px;
-    color: white;
-    font-size: 15px;
-}
-
-.scanner input::placeholder {
-    color: #74869d;
-}
-
-button {
-    background: var(--green);
-    color: #06251d;
-    border: none;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 15px 24px;
+    background: rgba(255,255,255,.025);
+    color: #c9d8e7;
+    font-size: 11px;
+}
+
+.intel-source {
+    margin-left: auto;
+    color: var(--green2);
+    font-size: 10px;
     font-weight: 800;
-    cursor: pointer;
-    font-size: 14px;
-    transition: .2s;
 }
 
-button:hover {
-    background: #35d6a7;
-}
-
-button:disabled {
-    opacity: .6;
-    cursor: wait;
-}
-
-.privacy {
-    color: var(--muted);
-    font-size: 12px;
-    text-align: center;
-}
-
-#result {
-    display: none;
-    max-width: 780px;
-    margin: 35px auto;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 25px;
-    text-align: left;
-}
-
-.result-heading {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    margin-bottom: 20px;
-}
-
-.result-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
+.intel-grid {
     display: grid;
-    place-items: center;
-    font-size: 23px;
-    background: var(--panel2);
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin-top: 17px;
 }
 
-#result h2 {
-    font-size: 20px;
-    margin-bottom: 5px;
+.intel-card {
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #0a1524;
 }
 
-#resultUrl {
+.intel-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.intel-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.intel-number {
+    margin-top: 7px;
+    font-size: 32px;
+    font-weight: 850;
+}
+
+.intel-caption {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.intel-report {
+    margin-top: 17px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgba(255,255,255,.02);
+}
+
+.intel-report h3 {
+    margin-top: 8px;
+    font-size: 17px;
+}
+
+.intel-report p {
+    margin-top: 13px;
     color: var(--muted);
     font-size: 12px;
-    overflow-wrap: anywhere;
+    line-height: 1.9;
 }
 
-.status {
-    margin: 15px 0;
-    padding: 14px;
-    border-radius: 9px;
-    background: var(--panel2);
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.result-description {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.analysis-box {
-    margin-top: 22px;
-    padding: 20px;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.analysis-header {
+.intel-footer {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 15px;
-}
-
-.analysis-header h3 {
-    font-size: 15px;
-}
-
-.risk-score {
-    font-size: 23px;
-    font-weight: 800;
-}
-
-.risk-label {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 4px;
-}
-
-.progress {
-    height: 8px;
-    background: #263a52;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 14px 0;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--green);
-    border-radius: 20px;
-    transition: width .4s;
-}
-
-.check-list {
-    list-style: none;
-    margin-top: 15px;
-}
-
-.check-list li {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.check-list li:last-child {
-    border-bottom: none;
-}
-
-.check-list strong {
-    color: var(--text);
-}
-
-.database-note {
-    margin-top: 18px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.7;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 85px;
-}
-
-.feature {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 25px 20px;
-    border-radius: 14px;
-    transition: .2s;
-}
-
-.feature:hover {
-    border-color: var(--green);
-    transform: translateY(-3px);
-}
-
-.feature-icon {
-    font-size: 25px;
-    margin-bottom: 16px;
-}
-
-.feature h3 {
-    font-size: 15px;
-    margin-bottom: 10px;
-}
-
-.feature p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 14px;
     border-top: 1px solid var(--border);
-    text-align: center;
-    padding: 28px 15px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 10px;
+}
+
+.intel-disclaimer {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 10px;
     line-height: 1.8;
 }
 
 @media(max-width:650px) {
-    nav {
-        padding: 0 5%;
+    .intel-section {
+        padding: 18px;
     }
 
-    nav span {
-        display: none;
+    .intel-grid {
+        grid-template-columns: 1fr;
     }
 
-    main {
-        padding-top: 60px;
-    }
-
-    .scanner {
+    .intel-footer {
         flex-direction: column;
     }
+}
 
-    .scanner button {
-        width: 100%;
-    }
+/* MEDIA */
 
-    .features {
-        grid-template-columns: 1fr;
-        margin-top: 55px;
-    }
+.media-section{
+    margin-top:75px;
+    padding:34px;
+    border:1px solid rgba(33,214,161,.19);
+    border-radius:21px;
+    background:
+        radial-gradient(ellipse at 100% 0%,rgba(33,214,161,.09),transparent 43%),
+        linear-gradient(145deg,#122239,#0d1929);
+    box-shadow:var(--shadow);
+    scroll-margin-top:100px;
+}
 
-    h1 {
-        letter-spacing: -1px;
-    }
+.media-header{text-align:center;margin-bottom:28px}
 
-    #result {
-        padding: 18px;
+.media-icon{
+    width:61px;height:61px;
+    display:grid;place-items:center;
+    margin:0 auto 15px;
+    border-radius:18px;
+    border:1px solid rgba(33,214,161,.2);
+    background:rgba(33,214,161,.1);
+    font-size:27px;
+}
+
+.media-header h2{
+    margin:10px 0;
+    font-size:clamp(27px,4vw,36px);
+    letter-spacing:-1px;
+}
+
+.media-header p{
+    max-width:610px;
+    margin:auto;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+
+.media-input{
+    display:flex;
+    gap:10px;
+    padding:8px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#080f1b;
+}
+
+.media-result{
+    display:none;
+    margin-top:20px;
+    padding:22px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#0a1524;
+    animation:appear .3s ease;
+}
+
+.media-result h3{font-size:17px;margin-bottom:9px}
+.media-result p{color:var(--muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+
+.media-action{
+    display:inline-flex;
+    margin-top:15px;
+    padding:12px 17px;
+    border-radius:9px;
+    background:var(--green);
+    color:#05251c;
+    text-decoration:none;
+    font-size:11px;
+    font-weight:900;
+}
+
+.media-action:hover{background:var(--green2)}
+
+.media-platforms{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+    margin-top:25px;
+}
+
+.platform{
+    padding:21px 12px;
+    text-align:center;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:rgba(255,255,255,.025);
+    transition:.2s;
+}
+
+.platform:hover{transform:translateY(-3px);border-color:rgba(33,214,161,.4)}
+.platform-icon{font-size:24px;margin-bottom:8px}
+.platform strong{display:block;font-size:13px}
+.platform small{color:var(--muted);font-size:10px}
+
+.media-note{
+    margin-top:21px;
+    padding:14px;
+    border-radius:10px;
+    background:rgba(255,255,255,.025);
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.8;
+    text-align:center;
+}
+
+/* FEATURES */
+
+.features-section{
+    padding:90px 0 75px;
+    scroll-margin-top:90px;
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+
+.feature{
+    padding:26px;
+    border:1px solid var(--border);
+    border-radius:15px;
+    background:linear-gradient(145deg,#122137,#0e1929);
+    transition:.25s;
+}
+
+.feature:hover{transform:translateY(-5px);border-color:rgba(33,214,161,.4)}
+
+.feature-icon{
+    width:46px;height:46px;
+    display:grid;place-items:center;
+    margin-bottom:18px;
+    border-radius:12px;
+    background:rgba(33,214,161,.1);
+    font-size:21px;
+}
+
+.feature h3{font-size:15px;margin-bottom:9px}
+.feature p{color:var(--muted);font-size:12px;line-height:1.9}
+
+/* FOOTER */
+
+footer{
+    padding:40px 20px;
+    border-top:1px solid var(--border);
+    background:#060c15;
+    color:var(--muted);
+    text-align:center;
+    font-size:11px;
+    line-height:2;
+}
+
+.footer-brand{color:var(--text);font-size:19px;font-weight:850;margin-bottom:7px}
+footer strong{color:#d0dce9}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    z-index:200;
+    right:22px;
+    bottom:22px;
+    max-width:calc(100% - 44px);
+    padding:13px 17px;
+    border:1px solid rgba(33,214,161,.25);
+    border-radius:10px;
+    background:#12283a;
+    color:#e5fff6;
+    font-size:12px;
+    box-shadow:var(--shadow);
+    opacity:0;
+    transform:translateY(12px);
+    pointer-events:none;
+    transition:.25s;
+}
+
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+    .nav-right{display:none}
+    .nav-links{gap:17px}
+    .features-grid{grid-template-columns:1fr}
+    .hero{padding-top:75px}
+}
+
+@media(max-width:560px){
+    .container{width:calc(100% - 30px)}
+    .nav-inner{width:calc(100% - 28px);min-height:67px}
+    nav{min-height:67px}
+    .brand{font-size:19px}
+    .logo{width:37px;height:37px}
+    .nav-links{gap:11px}
+    .nav-links a{font-size:10px}
+    .hero{padding:65px 0 35px}
+    .hero h1{letter-spacing:-1.8px}
+    .hero-description{font-size:13px}
+    .stats-grid{gap:8px;margin:25px 0 45px}
+    .stat-card{padding:13px 10px}
+    .stat-top{font-size:9px}
+    .stat-number{font-size:23px}
+    .stat-foot{font-size:9px}
+    .scanner-card{padding:16px}
+    .scanner-input,.media-input{flex-direction:column}
+    .scanner-input button,.media-input button{width:100%}
+    .scanner-bottom{flex-direction:column}
+    #result{padding:17px}
+    .result-header{align-items:flex-start;flex-wrap:wrap}
+    .copy-button{margin-left:auto}
+    .history-section{padding:17px}
+    .media-section{padding:20px}
+    .media-platforms{grid-template-columns:1fr}
+    .section{padding:25px 0}
+    .features-section{padding:65px 0}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
     }
 }
 </style>
@@ -376,139 +981,671 @@ footer {
 <body>
 
 <nav>
-    <div class="brand">
-        <div class="logo">🛡</div>
-        LinkGuard
+    <div class="nav-inner">
+        <a class="brand" href="#">
+            <div class="logo">🛡</div>
+            Link<span>Guard</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#security">Security</a>
+            <a href="#history">History</a>
+            <a href="#mediaDownloader">Media</a>
+            <a href="#features">Features</a>
+            <a href="#intelligence">Intelligence</a>
+        </div>
+
+        <div class="nav-right">
+            <span class="status-dot"></span>
+            SECURITY TOOLS
+        </div>
     </div>
-    <span>SMART LINK SECURITY</span>
 </nav>
 
 <main>
+<div class="container">
 
 <section class="hero">
+    <div class="hero-tag">🛡 ADVANCED DIGITAL PROTECTION</div>
 
-    <div class="tag">🛡 ADVANCED LINK PROTECTION</div>
+    <h1>
+        Your digital world.<br>
+        <span class="gradient-text">A safer place.</span>
+    </h1>
 
-    <h1>Is this link <span>safe?</span></h1>
-
-    <p>
-        Don't fall victim to online scams.
-        Check suspicious links before clicking and
-        identify known malware and suspicious website addresses.
+    <p class="hero-description">
+        Take control of your online security. Examine suspicious links,
+        identify known malware threats and make more informed decisions
+        before visiting unfamiliar websites.
     </p>
 
-    <div class="scanner">
-        <input
-            type="text"
-            id="urlInput"
-            placeholder="Paste a website link here..."
-            autocomplete="url"
-            maxlength="2048"
-            aria-label="Website URL"
-        >
+    <div class="hero-actions">
+        <a class="action-link action-primary" href="#security">START SECURITY CHECK →</a>
+        <a class="action-link action-secondary" href="#mediaDownloader">EXPLORE MEDIA TOOLS</a>
+    </div>
+</section>
 
-        <button id="scanButton" onclick="scanLink()">
-            CHECK LINK →
+<!-- DASHBOARD STATISTICS -->
+
+<section class="stats-grid" aria-label="Local scan statistics">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            LINKS CHECKED
+            <span class="stat-icon">🔎</span>
+        </div>
+        <div class="stat-number" id="totalScans">0</div>
+        <div class="stat-foot">Checks recorded in this browser</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            MALICIOUS RESULTS
+            <span class="stat-icon">🚨</span>
+        </div>
+        <div class="stat-number" id="maliciousScans">0</div>
+        <div class="stat-foot">Confirmed URLhaus matches</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            LAST CHECK
+            <span class="stat-icon">🕒</span>
+        </div>
+        <div class="stat-number" id="lastScan" style="font-size:18px">Never</div>
+        <div class="stat-foot">Most recent recorded check</div>
+    </div>
+
+</section>
+
+<!-- SECURITY SCANNER -->
+
+<section class="section" id="security">
+
+    <div class="section-heading">
+        <div class="eyebrow">01 / SECURITY INTELLIGENCE</div>
+        <h2>Inspect a website before you visit.</h2>
+        <p>
+            Check submitted website addresses against known malware
+            intelligence and examine potentially suspicious URL characteristics.
+        </p>
+    </div>
+
+    <div class="scanner-card">
+
+        <div class="scanner-top">
+            <label class="scanner-label" for="urlInput">WEBSITE ADDRESS</label>
+            <span class="scanner-engine">● URLHAUS DATABASE CONNECTION</span>
+        </div>
+
+        <div class="scanner-input">
+            <input
+                type="text"
+                id="urlInput"
+                placeholder="Enter a website address, e.g. https://example.com"
+                autocomplete="url"
+                maxlength="2048"
+                aria-label="Website URL"
+            >
+            <button class="primary-button" id="scanButton" onclick="scanLink()">
+                SCAN WEBSITE →
+            </button>
+        </div>
+
+        <div class="scanner-bottom">
+            <span>🔒 Examine a link without opening the website.</span>
+            <span>External threat check powered by URLhaus.</span>
+        </div>
+
+        <div class="scan-progress" id="scanProgress" aria-live="polite">
+            <div class="progress-top">
+                <span id="progressText">Preparing security checks...</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <section id="result" aria-live="polite">
+
+        <div class="result-header">
+            <div class="result-icon" id="resultIcon">🔍</div>
+
+            <div class="result-heading-text">
+                <h2 id="resultTitle">Scan Results</h2>
+                <p class="result-url" id="resultUrl"></p>
+            </div>
+
+            <button class="copy-button" onclick="copyScanResult()">COPY RESULT</button>
+        </div>
+
+        <div class="result-status" id="resultStatus">
+            Preparing security checks...
+        </div>
+
+        <p class="result-description" id="resultDescription"></p>
+
+        <div class="analysis-box">
+            <div class="analysis-header">
+                <div>
+                    <h3>URL Risk Assessment</h3>
+                    <div class="risk-label">Local URL characteristic analysis</div>
+                </div>
+
+                <div style="text-align:right">
+                    <div class="risk-score" id="riskScore">0/100</div>
+                    <div class="risk-label" id="riskLabel">Not assessed</div>
+                </div>
+            </div>
+
+            <div class="risk-track">
+                <div class="risk-fill" id="riskBar"></div>
+            </div>
+
+            <ul class="check-list" id="analysisList"></ul>
+        </div>
+
+        <p class="database-note" id="databaseNote">
+            A clean database result does not guarantee that a website is safe.
+        </p>
+
+    </section>
+
+</section>
+
+<!-- SCAN HISTORY -->
+
+<section class="history-section" id="history">
+
+    <div class="history-heading">
+        <div>
+            <div class="eyebrow">YOUR ACTIVITY</div>
+            <h3>Recent security checks</h3>
+        </div>
+
+        <button class="clear-button" onclick="clearHistory()">CLEAR HISTORY</button>
+    </div>
+
+    <div class="history-list" id="historyList">
+        <div class="history-empty">No scan history yet. Your completed checks will appear here.</div>
+    </div>
+
+</section>
+
+<!-- THREAT INTELLIGENCE CENTER -->
+
+<section class="intel-section" id="intelligence">
+
+    <div class="section-heading">
+        <div class="eyebrow">LIVE SECURITY INTELLIGENCE</div>
+        <h2>Threat Intelligence Center.</h2>
+        <p>
+            Monitor the results of your recent malware database checks
+            and review the security intelligence available to LinkGuard.
+        </p>
+    </div>
+
+    <div class="intel-status">
+        <span class="status-dot" id="intelDot"></span>
+        <span id="intelConnection">Waiting for first database check</span>
+        <span class="intel-source">SOURCE: URLHAUS</span>
+    </div>
+
+    <div class="intel-grid">
+
+        <div class="intel-card">
+            <div class="intel-icon">🚨</div>
+            <div class="intel-label">MALICIOUS MATCHES</div>
+            <div class="intel-number" id="intelMalicious">0</div>
+            <div class="intel-caption">Recorded in recent browser history</div>
+        </div>
+
+        <div class="intel-card">
+            <div class="intel-icon">🛡️</div>
+            <div class="intel-label">NO KNOWN MALWARE</div>
+            <div class="intel-number" id="intelClean">0</div>
+            <div class="intel-caption">No matching URLhaus records found</div>
+        </div>
+
+        <div class="intel-card">
+            <div class="intel-icon">⚠️</div>
+            <div class="intel-label">UNAVAILABLE CHECKS</div>
+            <div class="intel-number" id="intelUnavailable">0</div>
+            <div class="intel-caption">External checks not confirmed</div>
+        </div>
+
+    </div>
+
+    <div class="intel-report">
+        <div>
+            <div class="eyebrow">INTELLIGENCE REPORT</div>
+            <h3>Database assessment</h3>
+        </div>
+
+        <p id="intelReport">
+            No database assessment has been recorded yet.
+            Scan a website to begin collecting intelligence.
+        </p>
+
+        <div class="intel-footer">
+            <span>Intelligence provider: URLhaus</span>
+            <span id="intelLastCheck">Last check: Never</span>
+        </div>
+    </div>
+
+    <div class="intel-disclaimer">
+        These figures represent recent checks stored in this browser,
+        not global malware statistics. A clean URLhaus result does
+        not establish that a website is safe.
+    </div>
+
+</section>
+
+<!-- MEDIA TOOLS -->
+
+<section class="media-section" id="mediaDownloader">
+
+    <div class="media-header">
+        <div class="media-icon">📥</div>
+        <div class="eyebrow">02 / MEDIA MANAGEMENT</div>
+
+        <h2>Media <span class="gradient-text">Tools.</span></h2>
+
+        <p>
+            Identify supported direct video and audio files, check media
+            links and access permitted download options.
+        </p>
+    </div>
+
+    <label class="scanner-label" for="mediaUrl">PASTE YOUR MEDIA ADDRESS</label>
+
+    <div class="media-input">
+        <input
+            type="url"
+            id="mediaUrl"
+            placeholder="Paste a video or audio URL..."
+            maxlength="2048"
+            aria-label="Media URL"
+        >
+        <button class="primary-button" id="mediaButton" onclick="processMediaLink()">
+            CHECK MEDIA →
         </button>
     </div>
 
-    <div class="privacy">
-        🔒 Never enter passwords or personal information on suspicious websites.
+    <div class="media-result" id="mediaResult" aria-live="polite">
+        <h3 id="mediaTitle">Media information</h3>
+        <p id="mediaDescription"></p>
+        <div id="mediaAction"></div>
+    </div>
+
+    <div class="media-platforms">
+
+        <div class="platform">
+            <div class="platform-icon">▶</div>
+            <strong>YouTube</strong>
+            <small>Official download options</small>
+        </div>
+
+        <div class="platform">
+            <div class="platform-icon">♫</div>
+            <strong>Spotify</strong>
+            <small>Official offline listening</small>
+        </div>
+
+        <div class="platform">
+            <div class="platform-icon">🎬</div>
+            <strong>Direct Media</strong>
+            <small>Supported file downloads</small>
+        </div>
+
+    </div>
+
+    <div class="media-note">
+        Media downloads depend on the hosting server and your rights to the content.
+        LinkGuard does not bypass copyright protections, DRM or platform restrictions.
     </div>
 
 </section>
 
-<section id="result" aria-live="polite">
+<!-- FEATURES -->
 
-    <div class="result-heading">
-        <div class="result-icon" id="resultIcon">🔍</div>
+<section class="features-section" id="features">
 
-        <div>
-            <h2 id="resultTitle">Scan Results</h2>
-            <p id="resultUrl"></p>
-        </div>
-    </div>
-
-    <div class="status" id="resultStatus">
-        Preparing security checks...
-    </div>
-
-    <p class="result-description" id="resultDescription"></p>
-
-    <div class="analysis-box">
-
-        <div class="analysis-header">
-            <div>
-                <h3>Scam Analysis</h3>
-                <div class="risk-label">URL characteristic risk score</div>
-            </div>
-
-            <div style="text-align:right">
-                <div class="risk-score" id="riskScore">0/100</div>
-                <div class="risk-label" id="riskLabel">Not assessed</div>
-            </div>
-        </div>
-
-        <div class="progress">
-            <div class="progress-bar" id="riskBar"></div>
-        </div>
-
-        <ul class="check-list" id="analysisList"></ul>
-
-    </div>
-
-    <p class="database-note" id="databaseNote">
-        Security results are informational. No scanner can guarantee that a website is safe.
-    </p>
-
-</section>
-
-<section class="features">
-
-    <div class="feature">
-        <div class="feature-icon">🛡️</div>
-        <h3>Threat Detection</h3>
+    <div class="section-heading">
+        <div class="eyebrow">03 / PLATFORM CAPABILITIES</div>
+        <h2>Security built around smarter decisions.</h2>
         <p>
-            Check submitted links against the URLhaus
-            malware intelligence database.
+            Practical digital tools to help you examine links
+            and navigate the internet more carefully.
         </p>
     </div>
 
-    <div class="feature">
-        <div class="feature-icon">🔎</div>
-        <h3>Scam Analysis</h3>
-        <p>
-            Examine suspicious URL characteristics,
-            unusual domains and potential warning signs.
-        </p>
-    </div>
+    <div class="features-grid">
 
-    <div class="feature">
-        <div class="feature-icon">⚡</div>
-        <h3>Fast Results</h3>
-        <p>
-            Get immediate local URL analysis while
-            external malware checks are processing.
-        </p>
+        <article class="feature">
+            <div class="feature-icon">🛡</div>
+            <h3>Malware Intelligence</h3>
+            <p>
+                Check website addresses against URLhaus records
+                to identify known malware distribution links.
+            </p>
+        </article>
+
+        <article class="feature">
+            <div class="feature-icon">🔬</div>
+            <h3>URL Risk Assessment</h3>
+            <p>
+                Examine domain structure, unusual ports, embedded
+                credentials, shortened URLs and suspicious patterns.
+            </p>
+        </article>
+
+        <article class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Scan History</h3>
+            <p>
+                Review recent checks and local scan statistics
+                stored in your current browser.
+            </p>
+        </article>
+
+        <article class="feature">
+            <div class="feature-icon">📥</div>
+            <h3>Media Management</h3>
+            <p>
+                Identify supported direct media file formats
+                and access permitted download options.
+            </p>
+        </article>
+
+        <article class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast Analysis</h3>
+            <p>
+                Perform local URL checks while the external
+                malware intelligence service processes the address.
+            </p>
+        </article>
+
+        <article class="feature">
+            <div class="feature-icon">🔐</div>
+            <h3>Security Awareness</h3>
+            <p>
+                Understand potential warning signs before
+                deciding whether to visit an unfamiliar website.
+            </p>
+        </article>
+
     </div>
 
 </section>
 
+</div>
 </main>
 
 <footer>
-    <strong>LinkGuard</strong> — Browse smarter. Stay safer.<br>
-    No security scanner can guarantee that a website is safe.
-    Always exercise caution online.<br><br>
-    © 2026 LinkGuard. All rights reserved.<br>
-    Mr Covenant.
+    <div class="footer-brand">Link<span>Guard</span></div>
+    <p>Advanced digital protection for a connected world.</p>
+    <p>Browse smarter. Stay safer.</p>
+    <br>
+    <p>
+        LinkGuard cannot guarantee that a website is safe.
+        A low risk score or clean database result is not proof of trustworthiness.
+    </p>
+    <br>
+    <p>© 2026 LinkGuard. All rights reserved.</p>
+    <p><strong>Mr Covenant.</strong></p>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 
 const API_ENDPOINT =
     "https://linkguard-api.maisiewilliams1000.workers.dev";
 
+const HISTORY_KEY = "linkguard_scan_history_v2";
+
+let currentScanResult = null;
+let toastTimer = null;
+
+
+/* NOTIFICATION */
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2800);
+}
+
+
+/* LOCAL HISTORY */
+
+function getHistory() {
+    try {
+        const data = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveHistory(history) {
+    try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
+    } catch {
+        showToast("Browser storage is unavailable.");
+    }
+}
+
+function recordScan(url, status, score, label) {
+    const history = getHistory();
+
+    history.unshift({
+        url: url,
+        status: status,
+        score: score,
+        label: label,
+        time: new Date().toISOString()
+    });
+
+    saveHistory(history);
+    updateDashboard();
+    renderHistory();
+    updateThreatIntelligence();
+}
+
+function updateDashboard() {
+    const history = getHistory();
+
+    const malicious = history.filter(
+        item => item.status === "MALICIOUS"
+    ).length;
+
+    document.getElementById("totalScans").textContent =
+        history.length;
+
+    document.getElementById("maliciousScans").textContent =
+        malicious;
+
+    if (history.length) {
+        const date = new Date(history[0].time);
+
+        document.getElementById("lastScan").textContent =
+            date.toLocaleDateString(undefined, {
+                day: "numeric",
+                month: "short"
+            });
+    } else {
+        document.getElementById("lastScan").textContent = "Never";
+    }
+}
+
+
+function updateThreatIntelligence() {
+
+    const history = getHistory();
+
+    const malicious = history.filter(
+        item => item.status === "MALICIOUS"
+    );
+
+    const clean = history.filter(
+        item => item.status === "NO_KNOWN_THREATS"
+    );
+
+    const unavailable = history.filter(
+        item => item.status === "SERVICE_UNAVAILABLE"
+    );
+
+    document.getElementById("intelMalicious").textContent =
+        malicious.length;
+
+    document.getElementById("intelClean").textContent =
+        clean.length;
+
+    document.getElementById("intelUnavailable").textContent =
+        unavailable.length;
+
+    const latest = history.find(item =>
+        item.status === "MALICIOUS" ||
+        item.status === "NO_KNOWN_THREATS" ||
+        item.status === "SERVICE_UNAVAILABLE"
+    );
+
+    const dot = document.getElementById("intelDot");
+    const connection = document.getElementById("intelConnection");
+    const report = document.getElementById("intelReport");
+    const lastCheck = document.getElementById("intelLastCheck");
+
+    if (!latest) {
+        connection.textContent = "Waiting for first database check";
+        report.textContent =
+            "No database assessment has been recorded yet. Scan a website to begin collecting intelligence.";
+        lastCheck.textContent = "Last check: Never";
+        dot.style.background = "var(--yellow)";
+        return;
+    }
+
+    lastCheck.textContent =
+        "Last check: " + new Date(latest.time).toLocaleString();
+
+    if (latest.status === "MALICIOUS") {
+
+        connection.textContent = "Malicious URL match recorded";
+
+        report.textContent =
+            "The latest recorded assessment identified a URLhaus malware match. " +
+            "Avoid visiting the flagged address or downloading content from it.";
+
+        dot.style.background = "var(--red)";
+
+    } else if (latest.status === "NO_KNOWN_THREATS") {
+
+        connection.textContent = "Last database check completed";
+
+        report.textContent =
+            "The latest recorded URLhaus check found no matching malware record. " +
+            "This is not a guarantee that the website is safe.";
+
+        dot.style.background = "var(--green)";
+
+    } else {
+
+        connection.textContent = "External database check unavailable";
+
+        report.textContent =
+            "The latest external malware check was not confirmed. " +
+            "Local URL analysis may still be available, but no confirmed database verdict was received.";
+
+        dot.style.background = "var(--yellow)";
+    }
+}
+
+
+function renderHistory() {
+    const history = getHistory();
+    const list = document.getElementById("historyList");
+
+    list.replaceChildren();
+
+    if (!history.length) {
+        const empty = document.createElement("div");
+        empty.className = "history-empty";
+        empty.textContent =
+            "No scan history yet. Your completed checks will appear here.";
+
+        list.appendChild(empty);
+        return;
+    }
+
+    history.slice(0, 10).forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const dot = document.createElement("span");
+        dot.className = "history-indicator";
+
+        dot.style.background =
+            item.status === "MALICIOUS"
+                ? "var(--red)"
+                : item.status === "NO_KNOWN_THREATS"
+                    ? "var(--green)"
+                    : "var(--yellow)";
+
+        const details = document.createElement("div");
+        details.className = "history-details";
+
+        const address = document.createElement("div");
+        address.className = "history-url";
+        address.textContent = item.url;
+
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+
+        const date = new Date(item.time);
+
+        meta.textContent =
+            date.toLocaleString() + " · " +
+            (item.label || "Local analysis");
+
+        const score = document.createElement("div");
+        score.className = "history-score";
+        score.textContent = item.score + "/100";
+
+        details.append(address, meta);
+        row.append(dot, details, score);
+        list.appendChild(row);
+    });
+}
+
+function clearHistory() {
+    if (!confirm("Clear all LinkGuard scan history saved in this browser?")) {
+        return;
+    }
+
+    try {
+        localStorage.removeItem(HISTORY_KEY);
+    } catch {}
+
+    updateDashboard();
+    renderHistory();
+
+    showToast("Scan history cleared.");
+}
+
+
+/* URL ANALYSIS */
 
 function analyseURL(url) {
 
@@ -519,34 +1656,18 @@ function analyseURL(url) {
     const fullAddress = url.href.toLowerCase();
 
     const suspiciousWords = [
-        "login",
-        "verify",
-        "verification",
-        "secure",
-        "account",
-        "password",
-        "wallet",
-        "banking",
-        "claim",
-        "reward",
-        "free",
-        "bonus",
-        "update",
-        "confirm"
+        "login", "verify", "verification", "secure",
+        "account", "password", "wallet", "banking",
+        "claim", "reward", "free", "bonus",
+        "update", "confirm"
     ];
 
     const shorteners = [
-        "bit.ly",
-        "tinyurl.com",
-        "t.co",
-        "is.gd",
-        "cutt.ly",
-        "shorturl.at",
-        "ow.ly"
+        "bit.ly", "tinyurl.com", "t.co", "is.gd",
+        "cutt.ly", "shorturl.at", "ow.ly"
     ];
 
-    const ipPattern =
-        /^(?:\d{1,3}\.){3}\d{1,3}$/;
+    const ipPattern = /^(?:\d{1,3}\.){3}\d{1,3}$/;
 
     if (url.protocol === "http:") {
         score += 15;
@@ -554,13 +1675,13 @@ function analyseURL(url) {
         findings.push({
             warning: true,
             title: "Unencrypted connection",
-            detail: "This website uses HTTP instead of HTTPS."
+            detail: "This address uses HTTP rather than HTTPS."
         });
     } else {
         findings.push({
             warning: false,
             title: "HTTPS connection",
-            detail: "The address uses HTTPS. This does not prove the website is trustworthy."
+            detail: "HTTPS is in use, but encryption alone does not establish trust."
         });
     }
 
@@ -570,7 +1691,7 @@ function analyseURL(url) {
         findings.push({
             warning: true,
             title: "IP address used",
-            detail: "The website uses an IP address instead of a conventional domain name."
+            detail: "The address uses an IP address instead of a conventional domain."
         });
     }
 
@@ -579,8 +1700,8 @@ function analyseURL(url) {
 
         findings.push({
             warning: true,
-            title: "Internationalized domain",
-            detail: "The address contains encoded domain characters that deserve closer inspection."
+            title: "Encoded domain characters",
+            detail: "The hostname contains punycode that deserves closer inspection."
         });
     }
 
@@ -594,9 +1715,7 @@ function analyseURL(url) {
         });
     }
 
-    const domainParts = hostname.split(".");
-
-    if (domainParts.length >= 5) {
+    if (hostname.split(".").length >= 5) {
         score += 15;
 
         findings.push({
@@ -612,7 +1731,7 @@ function analyseURL(url) {
         findings.push({
             warning: true,
             title: "Shortened URL",
-            detail: "The shortened address hides the final destination."
+            detail: "The shortened address hides its final destination."
         });
     }
 
@@ -630,15 +1749,14 @@ function analyseURL(url) {
         fullAddress.includes(word)
     );
 
-    if (matchedWords.length > 0) {
-
+    if (matchedWords.length) {
         score += Math.min(matchedWords.length * 5, 20);
 
         findings.push({
             warning: true,
             title: "Potentially sensitive keywords",
             detail: "Found: " + matchedWords.join(", ") +
-                ". These words can appear on legitimate websites too."
+                ". These words can also appear on legitimate websites."
         });
     }
 
@@ -648,15 +1766,15 @@ function analyseURL(url) {
         findings.push({
             warning: true,
             title: "Long hostname",
-            detail: "The domain name is unusually long."
+            detail: "The hostname is unusually long."
         });
     }
 
     if (findings.length === 1) {
         findings.push({
             warning: false,
-            title: "No obvious URL warning signs",
-            detail: "The basic URL checks did not identify the listed warning patterns."
+            title: "No listed URL warning patterns",
+            detail: "The local checks did not identify the warning patterns examined."
         });
     }
 
@@ -673,12 +1791,7 @@ function analyseURL(url) {
         color = "var(--yellow)";
     }
 
-    return {
-        score,
-        label,
-        color,
-        findings
-    };
+    return {score, label, color, findings};
 }
 
 
@@ -705,41 +1818,54 @@ function displayAnalysis(analysis) {
     analysis.findings.forEach(item => {
 
         const li = document.createElement("li");
-
         const heading = document.createElement("strong");
+        const description = document.createElement("div");
 
         heading.textContent =
             (item.warning ? "⚠ " : "✓ ") + item.title;
 
-        const description = document.createElement("div");
-
         description.textContent = item.detail;
 
-        li.appendChild(heading);
-        li.appendChild(description);
-
+        li.append(heading, description);
         list.appendChild(li);
     });
 }
 
+
+/* PROGRESS DISPLAY */
+
+function setProgress(percent, message) {
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    document.getElementById("progressPercent").textContent =
+        percent + "%";
+
+    document.getElementById("progressText").textContent =
+        message;
+}
+
+
+/* SECURITY SCAN */
 
 async function scanLink() {
 
     const input = document.getElementById("urlInput");
     const button = document.getElementById("scanButton");
     const result = document.getElementById("result");
+    const progress = document.getElementById("scanProgress");
 
     const rawUrl = input.value.trim();
 
     if (!rawUrl) {
-        alert("Please enter a website link.");
+        showToast("Please enter a website address.");
+        input.focus();
         return;
     }
 
     let url;
 
     try {
-
         const preparedUrl =
             /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(rawUrl)
                 ? rawUrl
@@ -747,11 +1873,8 @@ async function scanLink() {
 
         url = new URL(preparedUrl);
 
-        if (!["http:", "https:"].includes(url.protocol)) {
-            throw new Error("Invalid protocol");
-        }
-
         if (
+            !["http:", "https:"].includes(url.protocol) ||
             !url.hostname.includes(".") ||
             url.hostname.startsWith(".") ||
             url.hostname.endsWith(".") ||
@@ -762,44 +1885,56 @@ async function scanLink() {
         }
 
     } catch {
-        alert("Please enter a valid HTTP or HTTPS website URL.");
+        showToast("Enter a valid HTTP or HTTPS website address.");
         return;
     }
 
+    button.disabled = true;
+    button.textContent = "SCANNING...";
+
     result.style.display = "block";
+    progress.classList.add("active");
 
     result.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
 
-    button.disabled = true;
-    button.textContent = "SCANNING...";
-
     document.getElementById("resultIcon").textContent = "🔍";
-
     document.getElementById("resultTitle").textContent =
-        "Analysing your link...";
+        "Security assessment in progress";
 
-    document.getElementById("resultUrl").textContent =
-        url.href;
+    document.getElementById("resultUrl").textContent = url.href;
 
     document.getElementById("resultStatus").textContent =
-        "Running local URL analysis and checking the malware database...";
+        "Running local URL analysis and contacting the malware intelligence service.";
 
     document.getElementById("resultDescription").textContent =
-        "Please wait while the security checks are completed.";
+        "Do not open the submitted address while the assessment is in progress.";
 
-    document.getElementById("databaseNote").textContent =
-        "Local analysis is not a confirmed phishing or scam verdict.";
-
-    // Run local analysis immediately.
+    setProgress(10, "Preparing website address...");
 
     const analysis = analyseURL(url);
-
     displayAnalysis(analysis);
 
+    currentScanResult = {
+        url: url.href,
+        analysis: analysis,
+        status: "PENDING",
+        title: "Security assessment in progress"
+    };
+
+    setProgress(30, "Examining URL characteristics...");
+
+    let finalStatus = "SERVICE_UNAVAILABLE";
+    let finalTitle = "External check unavailable";
+    let finalDescription = "";
+    let finalIcon = "⚠️";
+    let finalMessage = "No confirmed external malware verdict was received.";
+
     try {
+
+        setProgress(50, "Contacting malware intelligence service...");
 
         const controller = new AbortController();
 
@@ -811,21 +1946,19 @@ async function scanLink() {
         let response;
 
         try {
-
             response = await fetch(API_ENDPOINT, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({
-                    url: url.href
-                }),
+                body: JSON.stringify({url: url.href}),
                 signal: controller.signal
             });
-
         } finally {
             clearTimeout(timeout);
         }
+
+        setProgress(80, "Processing database response...");
 
         let data;
 
@@ -843,79 +1976,320 @@ async function scanLink() {
 
         if (data.status === "MALICIOUS") {
 
-            document.getElementById("resultIcon").textContent = "🚨";
+            finalStatus = "MALICIOUS";
+            finalTitle = "Malicious URL Detected";
+            finalIcon = "🚨";
 
-            document.getElementById("resultTitle").textContent =
-                "Malicious URL Detected";
-
-            document.getElementById("resultStatus").textContent =
+            finalMessage =
                 "MALICIOUS — URLhaus identified this address as associated with malware distribution.";
 
-            document.getElementById("resultDescription").textContent =
+            finalDescription =
                 "Avoid visiting this website or downloading files from it. " +
                 (data.description || "");
 
         } else if (data.status === "NO_KNOWN_THREATS") {
 
-            document.getElementById("resultIcon").textContent = "🛡️";
+            finalStatus = "NO_KNOWN_THREATS";
+            finalTitle = "No Known Malware Found";
+            finalIcon = "🛡️";
 
-            document.getElementById("resultTitle").textContent =
-                "No Known Malware Found";
-
-            document.getElementById("resultStatus").textContent =
+            finalMessage =
                 "NO_KNOWN_THREATS — No matching malware record was found in URLhaus.";
 
-            document.getElementById("resultDescription").textContent =
+            finalDescription =
                 data.description ||
                 "No known malware entry was found. This does not guarantee that the website is safe.";
 
         } else {
-
             throw new Error("The security service returned an unknown result.");
         }
 
         document.getElementById("databaseNote").textContent =
             "Threat intelligence source: " +
             (data.source || "URLhaus") +
-            ". A clean database result does not guarantee safety. " +
-            "The Scam Analysis score is a separate local assessment.";
+            ". The local risk score is separate from the external database result.";
 
     } catch (error) {
 
-        document.getElementById("resultIcon").textContent = "⚠️";
+        finalStatus = "SERVICE_UNAVAILABLE";
+        finalTitle = "Malware database check unavailable";
+        finalIcon = "⚠️";
 
-        document.getElementById("resultTitle").textContent =
-            "Malware database check unavailable";
+        finalMessage =
+            "LOCAL URL ANALYSIS COMPLETED — EXTERNAL CHECK NOT CONFIRMED.";
 
-        document.getElementById("resultStatus").textContent =
-            "LOCAL URL ANALYSIS COMPLETED — EXTERNAL CHECK NOT CONFIRMED";
-
-        document.getElementById("resultDescription").textContent =
+        finalDescription =
             error.name === "AbortError"
                 ? "The security service took too long to respond. Please try again."
                 : error.message +
-                  " The local URL analysis is not a substitute for a database check.";
+                  " The local risk score is not a confirmed malware verdict.";
 
         document.getElementById("databaseNote").textContent =
             "No confirmed malware verdict was received. " +
-            "Do not treat the local risk score as proof that a website is safe.";
+            "Do not treat the local URL score as proof that a website is safe.";
+    }
 
-    } finally {
+    setProgress(100, "Assessment completed.");
 
-        button.disabled = false;
-        button.textContent = "CHECK LINK →";
+    document.getElementById("resultIcon").textContent = finalIcon;
+    document.getElementById("resultTitle").textContent = finalTitle;
+    document.getElementById("resultStatus").textContent = finalMessage;
+    document.getElementById("resultDescription").textContent =
+        finalDescription;
+
+    currentScanResult = {
+        url: url.href,
+        analysis: analysis,
+        status: finalStatus,
+        title: finalTitle,
+        message: finalMessage
+    };
+
+    recordScan(
+        url.href,
+        finalStatus,
+        analysis.score,
+        finalTitle
+    );
+
+    button.disabled = false;
+    button.textContent = "SCAN WEBSITE →";
+
+    setTimeout(() => {
+        progress.classList.remove("active");
+    }, 1800);
+}
+
+
+/* COPY RESULT */
+
+async function copyScanResult() {
+
+    if (!currentScanResult) {
+        showToast("There is no completed scan result to copy.");
+        return;
+    }
+
+    const text =
+        "LinkGuard Security Report\n" +
+        "Website: " + currentScanResult.url + "\n" +
+        "Result: " + currentScanResult.title + "\n" +
+        "Database status: " + currentScanResult.status + "\n" +
+        "Local URL risk score: " +
+        currentScanResult.analysis.score + "/100\n" +
+        "Risk level: " + currentScanResult.analysis.label + "\n" +
+        "Note: A clean result does not guarantee website safety.";
+
+    try {
+        await navigator.clipboard.writeText(text);
+        showToast("Security report copied.");
+    } catch {
+        showToast("Clipboard access is unavailable in this browser.");
     }
 }
 
 
+/* MEDIA TOOLS */
+
+function processMediaLink() {
+
+    const input = document.getElementById("mediaUrl");
+    const button = document.getElementById("mediaButton");
+
+    const result = document.getElementById("mediaResult");
+    const title = document.getElementById("mediaTitle");
+    const description = document.getElementById("mediaDescription");
+    const action = document.getElementById("mediaAction");
+
+    const rawUrl = input.value.trim();
+
+    action.replaceChildren();
+    result.style.display = "block";
+
+    if (!rawUrl) {
+        title.textContent = "Media address required";
+        description.textContent =
+            "Paste a video or audio address to continue.";
+        return;
+    }
+
+    let url;
+
+    try {
+        const preparedUrl =
+            /^https?:\/\//i.test(rawUrl)
+                ? rawUrl
+                : "https://" + rawUrl;
+
+        url = new URL(preparedUrl);
+
+        if (
+            !["http:", "https:"].includes(url.protocol) ||
+            !url.hostname.includes(".") ||
+            url.username ||
+            url.password
+        ) {
+            throw new Error("Invalid link");
+        }
+
+    } catch {
+        title.textContent = "Invalid media address";
+        description.textContent =
+            "Enter a valid HTTP or HTTPS media address.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "CHECKING...";
+
+    const hostname = url.hostname.toLowerCase();
+
+    function finishMediaCheck() {
+        result.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        button.disabled = false;
+        button.textContent = "CHECK MEDIA →";
+    }
+
+    if (
+        hostname === "youtube.com" ||
+        hostname.endsWith(".youtube.com") ||
+        hostname === "youtu.be"
+    ) {
+        title.textContent = "YouTube link identified";
+
+        description.textContent =
+            "Use YouTube's official Download feature for eligible videos, " +
+            "or YouTube Studio to download your own uploaded content. " +
+            "LinkGuard does not bypass YouTube download restrictions.";
+
+        addMediaLink(
+            action,
+            "OPEN YOUTUBE",
+            "https://www.youtube.com/"
+        );
+
+        finishMediaCheck();
+        return;
+    }
+
+    if (
+        hostname === "spotify.com" ||
+        hostname.endsWith(".spotify.com")
+    ) {
+        title.textContent = "Spotify link identified";
+
+        description.textContent =
+            "Spotify's official application provides offline listening " +
+            "for eligible content and subscribers. This website does not " +
+            "extract protected Spotify audio.";
+
+        addMediaLink(
+            action,
+            "OPEN SPOTIFY",
+            "https://open.spotify.com/"
+        );
+
+        finishMediaCheck();
+        return;
+    }
+
+    const filename = url.pathname.split("/").pop();
+    const extension = filename.includes(".")
+        ? filename.split(".").pop().toLowerCase()
+        : "";
+
+    const supportedTypes = {
+        mp4:"Video",
+        webm:"Video",
+        mov:"Video",
+        m4v:"Video",
+        ogv:"Video",
+        mp3:"Audio",
+        wav:"Audio",
+        m4a:"Audio",
+        aac:"Audio",
+        ogg:"Audio",
+        flac:"Audio"
+    };
+
+    if (supportedTypes[extension]) {
+
+        title.textContent =
+            "Direct " + supportedTypes[extension] + " file identified";
+
+        description.textContent =
+            "This URL appears to point to a ." + extension +
+            " file. The hosting server must allow access and downloading. " +
+            "Your browser may open the media instead of downloading it.";
+
+        const link = document.createElement("a");
+
+        link.href = url.href;
+        link.textContent = "OPEN / SAVE MEDIA";
+        link.className = "media-action";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("download", "");
+
+        action.appendChild(link);
+
+        finishMediaCheck();
+        return;
+    }
+
+    title.textContent = "Media website identified";
+
+    description.textContent =
+        "This address does not appear to be a supported direct media file. " +
+        "The website may require an account, special player or permission " +
+        "to download. Use the website's official download options.";
+
+    addMediaLink(action, "OPEN WEBSITE", url.href);
+
+    finishMediaCheck();
+}
+
+
+function addMediaLink(container, label, url) {
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.textContent = label;
+    link.className = "media-action";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    container.appendChild(link);
+}
+
+
+/* KEYBOARD SHORTCUTS */
+
 document.getElementById("urlInput").addEventListener(
     "keydown",
     function(event) {
-        if (event.key === "Enter") {
-            scanLink();
-        }
+        if (event.key === "Enter") scanLink();
     }
 );
+
+document.getElementById("mediaUrl").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") processMediaLink();
+    }
+);
+
+
+/* INITIALIZE DASHBOARD */
+
+updateDashboard();
+renderHistory();
+updateThreatIntelligence();
 
 </script>
 
